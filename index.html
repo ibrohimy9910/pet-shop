@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetMarket - Uy hayvonlari uchun marketpleys</title>
+    <link rel="icon" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phospor Icons for modern SVG icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <span class="logo-text">PetMarket</span>
+            </a>
+
+            <button class="catalog-btn" id="catalogBtn">
+                <div class="burger-icon">
+                    <span></span><span></span><span></span>
+                </div>
+                Katalog
+            </button>
+
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Mahsulotlar va toifalarni qidirish">
+                <button class="search-btn"><i class="ph ph-magnifying-glass"></i></button>
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+
+            <div class="header-actions">
+                <div class="action-item" id="adminBtn">
+                    <i class="ph ph-user"></i>
+                    <span>Tizimga kirish</span>
+                </div>
+                <div class="action-item" id="favoritesBtn">
+                    <i class="ph ph-heart"></i>
+                    <span>Saralangan</span>
+                </div>
+                <div class="action-item" id="openCartBtn">
+                    <div class="cart-icon-wrapper">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                    <span>Savat</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Top Bar (Now Sub-header) -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-bar-left">
+                <div class="location" id="locationBtn">
+                    <i class="ph ph-map-pin"></i>
+                    Shahar: <span class="city-name">Toshkent</span>
+                </div>
+                <div class="top-bar-nav-info">
+                    <a href="#" class="top-link">Sotuv nuqtalari</a>
+                    <a href="#" class="top-link">Yetkazib berish</a>
+                </div>
+            </div>
+            <div class="top-links">
+                <a href="#" id="openUserChatBtm">Savol-javoblar</a>
+                <a href="#" class="top-link">Buyurtmalarim</a>
+                <div class="lang-switch">
+                    <span class="active">O'zbekcha <i class="ph ph-caret-down"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Sidebar Catalog -->
+    <div class="catalog-overlay" id="catalogOverlay"></div>
+    <div class="sidebar-catalog" id="sidebarCatalog">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="ph-fill ph-paw-print"></i>
+                <span>Katalog</span>
+            </div>
+            <button class="close-sidebar-btn" id="closeSidebarBtn"><i class="ph ph-x"></i></button>
+        </div>
+        <div class="sidebar-content">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="#" onclick="filterCatalog('all')">
+                        <span class="icon-box"><i class="ph ph-squares-four"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Barcha mahsulotlar</span>
+                            <span class="subtitle">Barchasini ko'rish</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('food')">
+                        <span class="icon-box"><i class="ph ph-bone"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Oziq-ovqat va shirinliklar</span>
+                            <span class="subtitle">Mushuk, it va boshqalar uchun</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('hygiene')">
+                        <span class="icon-box"><i class="ph ph-shower"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Gigiena va parvarish</span>
+                            <span class="subtitle">Shampunlar, taragichlar</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('toys')">
+                        <span class="icon-box"><i class="ph ph-tennis-ball"></i></span>
+                        <div class="menu-text">
+                            <span class="title">O'yinchoqlar</span>
+                            <span class="subtitle">Interaktiv o'yinchoqlar</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('toilet')">
+                        <span class="icon-box"><i class="ph ph-toilet"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Tualet va to'ldiruvchilar</span>
+                            <span class="subtitle">Qum, tagliklar</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('grooming')">
+                        <span class="icon-box"><i class="ph ph-scissors"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Gruming</span>
+                            <span class="subtitle">Tirnoq olgich, qaychilar</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('bags')">
+                        <span class="icon-box"><i class="ph ph-bag"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Tashuvchi sumkalar</span>
+                            <span class="subtitle">Perenoskalar</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('beds')">
+                        <span class="icon-box"><i class="ph ph-bed"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Yumshoq joylar va uychalar</span>
+                            <span class="subtitle">Yotoqlar, matraslar</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('bowls')">
+                        <span class="icon-box"><i class="ph ph-bowl-food"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Idishlar va oziqlantirgichlar</span>
+                            <span class="subtitle">Avtomatik suv idishlar</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('collar')">
+                        <span class="icon-box"><i class="ph ph-dog"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Amunitsiya</span>
+                            <span class="subtitle">Bo'yinbog', tasmalar</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('scratch')">
+                        <span class="icon-box"><i class="ph ph-paw-print"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Tirnalgichlar</span>
+                            <span class="subtitle">Kogtetochkalar</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('vet')">
+                        <span class="icon-box"><i class="ph ph-first-aid-kit"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Vet-dorixona</span>
+                            <span class="subtitle">Vitaminlar, preparatlar</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="filterCatalog('other')">
+                        <span class="icon-box"><i class="ph ph-dots-three"></i></span>
+                        <div class="menu-text">
+                            <span class="title">Boshqalar</span>
+                            <span class="subtitle">Aksessuarlar</span>
+                        </div>
+                        <i class="ph ph-caret-right arrow"></i>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-promo">
+                <div class="promo-card">
+                    <span>🔥 Aksiya</span>
+                    <h4>Royal Canin -20%</h4>
+                    <button class="btn-sm">Ko'rish</button>
+                    <div class="promo-img">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=200"
+                            alt="Promo" style="width: 100%; border-radius: 8px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container" id="homeView">
+            <!-- Hero Slider -->
+            <div class="hero-slider" id="mainHeroSlider">
+                <div class="slider-wrapper">
+                    <div class="slide active">
+                        <div class="slide-content">
+                            <h2>100 000 so'mdan yuqori<br>xaridlarga yetkazib berish bepul!</h2>
+                            <button class="btn-primary">Batafsil</button>
+                        </div>
+                        <div class="slide-image-bg slider-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories (From User Image) -->
+            <section class="categories-section" id="mainCategoriesSection">
+                <div class="section-header">
+                    <h2>Bizning kategoriyalar</h2>
+                </div>
+                <!-- ... existing categories ... -->
+                <div class="categories-row">
+                    <div class="category-item" data-category="cats">
+                        <div class="cat-img-box">
+                            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=150"
+                                alt="Cats">
+                        </div>
+                        <span class="cat-title">Mushuklar</span>
+                    </div>
+                    <div class="category-item" data-category="dogs">
+                        <div class="cat-img-box">
+                            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=150"
+                                alt="Dogs">
+                        </div>
+                        <span class="cat-title">Itlar</span>
+                    </div>
+                    <div class="category-item" data-category="birds">
+                        <div class="cat-img-box">
+                            <img src="https://suret.pics/uploads/posts/2023-09/1695275868_2-1.jpeg" alt="Birds">
+                        </div>
+                        <span class="cat-title">Qushlar</span>
+                    </div>
+                    <div class="category-item" data-category="fish">
+                        <div class="cat-img-box">
+                            <img src="https://suret.pics/uploads/posts/2023-09/1695390420_2-1.jpeg" alt="Fish">
+                        </div>
+                        <span class="cat-title">Baliqlar</span>
+                    </div>
+                    <div class="category-item" data-category="rodents">
+                        <div class="cat-img-box">
+                            <img src="https://suret.pics/uploads/posts/2023-09/1695025262_2-1.jpg" alt="Rodents">
+                        </div>
+                        <span class="cat-title">Kemiruvchilar</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Grid -->
+            <section class="products-section">
+                <!-- Category Page Header (Hidden on Home) -->
+                <div id="categoryPageHeader" style="display:none; margin-bottom: 24px;">
+                    <h1 class="cat-page-title" id="catPageTitle">Barcha toifalar</h1>
+                    <span class="cat-page-count" id="catPageCount">114 517 ta tovar</span>
+
+                    <div class="cat-pills">
+                        <span class="cat-pill">Ommabop</span>
+                        <span class="cat-pill">Yangi</span>
+                        <span class="cat-pill">Arzonlari oldin</span>
+                        <span class="cat-pill">Qimmatlari oldin</span>
+                        <span class="cat-pill">Chegirmadagilar</span>
+                    </div>
+
+                    <div class="cat-filters-row">
+                        <div class="filter-sort">
+                            <span>Avval ko'rsatiladi:</span>
+                            <span class="selected-sort">Ommabop <i class="ph ph-caret-down"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header" id="homeSectionHeader">
+                    <h2>Ommabop mahsulotlar <i class="ph ph-caret-right"></i></h2>
+                </div>
+                <div class="products-grid" id="productsContainer">
+                    <!-- Products will be injected here via JS -->
+                </div>
+                <div class="show-more-container">
+                    <button class="show-more-btn" id="loadMoreBtn">Yana ko'rsatish 20</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Favorites View (Hidden by default) -->
+        <div class="container" id="favoritesView" style="display: none;">
+            <div class="section-header" style="margin-top: 20px;">
+                <h2>Saralanganlar</h2>
+            </div>
+            <div class="products-grid" id="favoritesContainer">
+                <!-- Favorites will be loaded here -->
+            </div>
+            <div id="emptyFavorites" style="text-align: center; padding: 50px 0; display: none;">
+                <i class="ph ph-heart" style="font-size: 64px; color: #E2E2E6; margin-bottom: 16px;"></i>
+                <h3>Saralanganlar ro'yxati bo'sh</h3>
+                <p style="color: var(--text-gray); margin-bottom: 24px;">Yoqtirgan mahsulotlaringizni keyinroq ko'rish
+                    uchun yurakchani bosing</p>
+                <button class="btn-primary" onclick="showHome()">Bosh sahifaga qaytish</button>
+            </div>
+        </div>
+
+        <!-- Cart View (Full Page Redesign) -->
+        <div class="container" id="cartView" style="display: none; padding-top: 20px;">
+            <div class="cart-page-header">
+                <h2>Savatingiz, <span id="cartPageCount">0</span> mahsulot</h2>
+            </div>
+
+            <div class="cart-layout">
+                <!-- Left Column: Items -->
+                <div class="cart-main-col">
+                    <div class="cart-delivery-box">
+                        <div class="cb-header">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="selectAllCheckbox" checked>
+                                <span class="checkmark"></span>
+                                Hammasini yechish
+                            </label>
+                        </div>
+                        <div id="cartPageItems">
+                            <!-- Items go here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Summary -->
+                <div class="cart-summary-col">
+                    <!-- Delivery Progress Widget -->
+                    <div class="delivery-progress-widget" id="deliveryWidget" style="display:none">
+                        <div class="dpw-header">
+                            <i class="ph ph-storefront" style="font-size: 24px; color: var(--primary);"></i>
+                            <div>
+                                <div class="dpw-title">Topshirish punktiga yetkazib berish</div>
+                                <div class="dpw-price" id="deliveryPriceText">5 000 so'm</div>
+                            </div>
+                            <i class="ph ph-question" style="color: #ccc;"></i>
+                        </div>
+                        <div class="dpw-message" id="deliveryMessage">Yana 30 000 so'm va bepul bo'ladi</div>
+                        <div class="dpw-progress-bg">
+                            <div class="dpw-progress-bar" id="deliveryProgressBar" style="width: 70%;"></div>
+                        </div>
+                        <div class="dpw-tiers">
+                            <span>7 000</span>
+                            <span>5 000</span>
+                            <span>3 000</span>
+                            <span>0</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Buyurtmangiz</h3>
+                        <div class="summary-row">
+                            <span id="summaryCount">Mahsulotlar (0):</span>
+                            <span id="summaryTotal">0 so'm</span>
+                        </div>
+                        <div class="summary-row promo-row">
+                            <span>Yetkazib berish:</span>
+                            <span class="text-green" id="deliverySummaryText">Bepul</span>
+                        </div>
+                        <div class="summary-total">
+                            <div class="row">
+                                <span>Jami:</span>
+                                <div>
+                                    <div class="main-total" id="finalPrice">0 so'm</div>
+                                    <div class="saved-amount" id="savedAmount" style="display:none">Tejovingiz: 0 so'm
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-primary btn-block checkout-btn-large"
+                                id="checkoutPageBtn">Rasmiylashtirishga o'tish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty Cart State for Page -->
+            <div id="emptyCartPage" style="text-align: center; padding: 50px 0; display: none;">
+                <i class="ph ph-shopping-cart" style="font-size: 64px; color: #E2E2E6; margin-bottom: 16px;"></i>
+                <h3>Savatingiz hozircha bo'sh</h3>
+                <p style="color: var(--text-gray); margin-bottom: 24px;">Bosh sahifadan kerakli mahsulotlarni
+                    izlashingiz mumkin</p>
+                <button class="btn-primary" onclick="showHome()">Xarid qilishga o'tish</button>
+            </div>
+        </div>
+        <!-- Advantages Section (Biz haqimizda) -->
+        <section class="advantages-section">
+            <div class="container advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <i class="ph ph-shield-check"></i>
+                    </div>
+                    <h3>Kafolatlangan sifat</h3>
+                    <p>Barcha mahsulotlar sertifikatlangan</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <i class="ph ph-truck"></i>
+                    </div>
+                    <h3>Tez yetkazib berish</h3>
+                    <p>24 soat ichida yetkazamiz</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <i class="ph ph-headset"></i>
+                    </div>
+                    <h3>24/7 Qo'llab-quvvatlash</h3>
+                    <p>Har doim yordam berishga tayyormiz</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <i class="ph ph-tag"></i>
+                    </div>
+                    <h3>Eng yaxshi narxlar</h3>
+                    <p>Hamyonbop narxlar va chegirmalar</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4>Biz haqimizda</h4>
+                        <a href="#">Yetkazib berish punktlari</a>
+                        <a href="#">Vakansiyalar</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Foydalanuvchilarga</h4>
+                        <a href="#">Biz bilan bog'lanish</a>
+                        <a href="#" id="openUserChatBtn">Savol-Javob</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Tadbirkorlarga</h4>
+                        <a href="#">PetMarketda soting</a>
+                        <a href="#">Sotuvchi kabinetiga kirish</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Ilovani yuklab olish</h4>
+                        <div class="app-buttons">
+                            <div class="app-btn">App Store</div>
+                            <div class="app-btn">Google Play</div>
+                        </div>
+                        <div class="socials">
+                            <i class="ph ph-instagram-logo"></i>
+                            <i class="ph ph-telegram-logo"></i>
+                            <i class="ph ph-youtube-logo"></i>
+                            <i class="ph ph-facebook-logo"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 PetMarket MCHJ. Barcha huquqlar himoyalangan.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Modals -->
+
+        <!-- Cart Sidebar -->
+        <div class="overlay" id="overlay"></div>
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h3>Savat <span class="cart-count-badge">0</span></h3>
+                <button class="close-btn" id="closeCartBtn"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="cart-body" id="cartItemsContainer">
+                <div class="empty-cart-state">
+                    <i class="ph ph-shopping-cart"></i>
+                    <h3>Savatingiz hozircha bo'sh</h3>
+                    <p>Bosh sahifadan kerakli mahsulotlarni izlashingiz mumkin</p>
+                    <button class="btn-primary" onclick="closeCart()">Xarid qilishga o'tish</button>
+                </div>
+            </div>
+            <div class="cart-footer" id="cartFooterState" style="display: none;">
+                <div class="cart-total-info">
+                    <span>Jami:</span>
+                    <span class="total-price" id="cartTotalSum">0 so'm</span>
+                </div>
+                <button class="btn-primary btn-block" id="checkoutBtn">Rasmiylashtirish</button>
+            </div>
+        </div>
+
+        <!-- User Auth Modal -->
+        <div class="modal" id="authModal">
+            <div class="modal-content auth-modal-content">
+                <button class="close-modal-btn"><i class="ph ph-x"></i></button>
+                <div class="auth-header">
+                    <h10 class="logo-text">PetMarketga</h10>
+                    <h3> kirish</h3>
+                </div>
+                <form id="loginForm" class="auth-form">
+                    <div class="uz-input-group">
+                        <label class="input-label">Telefon raqami</label>
+                        <input type="text" placeholder="+998 00 000-00-00" id="phoneInput" required>
+                    </div>
+                    <button type="submit" class="uz-btn-primary">Kodni olish</button>
+                </form>
+                <div class="auth-footer-legal">
+                    <p>Davom etish orqali, siz <a href="#">shaxsiy ma'lumotlarni qayta ishlash siyosati</a> va <a
+                            href="#">foydalanish shartlari</a>ga rozilik berasiz</p>
+                </div>
+                <div class="admin-link-wrapper">
+                    <a href="#" id="openAdminLogin">Admin sifatida kirish</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Auth Modal (Premium) -->
+        <div class="modal" id="adminAuthModal">
+            <div class="modal-content auth-modal-content admin-auth-card">
+                <button class="close-modal-btn"><i class="ph ph-x"></i></button>
+                <div class="auth-header">
+                    <h3>Admin panelga kirish</h3>
+                    <p>Boshqaruv tizimiga kirish uchun ma'lumotlarni kiriting</p>
+                </div>
+                <form id="adminLoginForm" class="auth-form">
+                    <div class="uz-input-group">
+                        <input type="text" placeholder="Login" id="adminLoginInput" required>
+                    </div>
+                    <div class="uz-input-group">
+                        <input type="password" placeholder="Parol" id="adminPasswordInput" required>
+                        <i class="ph ph-eye uz-eye-icon" id="adminTogglePass"></i>
+                    </div>
+                    <div class="auth-forgot">
+                        <a href="#">Parolni unutdingizmi?</a>
+                    </div>
+                    <button type="submit" class="uz-btn-primary">Kirish</button>
+                </form>
+                <div class="auth-footer-legal">
+                    <p>Xavfsizlik maqsadida barcha amallar log qilinadi</p>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- User Chat Modal -->
+        <div class="modal" id="userChatModal">
+            <div class="modal-content auth-modal-content"
+                style="width: 450px; height: 600px; display: flex; flex-direction: column;">
+                <button class="close-modal-btn"><i class="ph ph-x"></i></button>
+                <div class="auth-header">
+                    <h3>Savol-Javob va Yordam</h3>
+                    <p>Sizning xabarizngizga admin tez orada javob beradi</p>
+                </div>
+                <div id="userChatBody"
+                    style="flex: 1; overflow-y: auto; background: #f8f9fc; padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+                    <div class="message system" style="text-align: center; color: #7e8299; font-size: 12px;">Suhbat
+                        boshlandi</div>
+                </div>
+                <div class="chat-input-wrapper" style="display: flex; gap: 10px;">
+                    <input type="text" id="userChatMessage" placeholder="Xabaringizni yozing..."
+                        style="flex: 1; height: 50px; border-radius: 25px; border: 1px solid #e2e2e6; padding: 0 20px;">
+                    <button id="sendUserMsg" class="uz-btn-primary"
+                        style="width: 50px; height: 50px; border-radius: 50%; padding: 0;"><i
+                            class="ph ph-paper-plane-right" style="font-size: 20px;"></i></button>
+                    <label
+                        style="cursor: pointer; width: 50px; height: 50px; background: #f2f2f5; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <input type="file" id="userChatFile" hidden accept="image/*">
+                        <i class="ph ph-image" style="font-size: 20px; color: #7e8299;"></i>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Modal -->
+        <div class="modal" id="checkoutModal">
+            <div class="modal-content checkout-modal-content">
+                <button class="close-modal-btn"><i class="ph ph-x"></i></button>
+                <div class="checkout-header-modal">
+                    <h3>Buyurtmani rasmiylashtirish</h3>
+                </div>
+                <form id="checkoutForm">
+                    <div class="checkout-section">
+                        <h4>Qabul qiluvchi</h4>
+                        <div class="form-row">
+                            <input type="text" placeholder="Ismingiz" required>
+                            <input type="text" placeholder="Telefon raqam" required>
+                        </div>
+                    </div>
+                    <div class="checkout-section">
+                        <h4>Yetkazib berish manzili</h4>
+                        <input type="text" placeholder="Shahar, Ko'cha, Uy" required class="full-width">
+                        <input type="text" placeholder="Mo'ljal" class="full-width mt-2">
+                    </div>
+                    <div class="checkout-section">
+                        <h4>To'lov turi</h4>
+                        <div class="payment-methods">
+                            <label class="payment-method selected">
+                                <input type="radio" name="payment" value="click" checked>
+                                <span>Click / Payme</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="cash">
+                                <span>Naqd pul</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="checkout-total-block">
+                        <div class="row">
+                            <span id="checkoutItemsCount">Mahsulotlar (0):</span>
+                            <span id="checkoutItemsTotal">0 so'm</span>
+                        </div>
+                        <div class="row">
+                            <span>Yetkazib berish:</span>
+                            <span class="text-green" id="checkoutDeliveryPrice">Bepul</span>
+                        </div>
+                        <div class="row total">
+                            <span>Jami to'lov:</span>
+                            <span id="checkoutFinalTotal">0 so'm</span>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">Buyurtma berish</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Delivery Info Modal -->
+        <div class="modal" id="deliveryInfoModal">
+            <div class="modal-content delivery-info-content">
+                <button class="close-modal-btn"><i class="ph ph-x"></i></button>
+                <div class="delivery-info-header">
+                    <h3>Yetkazib berishning narxi buyurtmaning summasiga bog'liq</h3>
+                </div>
+
+                <div class="di-section">
+                    <div class="di-section-title">
+                        <i class="ph ph-storefront"></i> Topshirish punktiga
+                    </div>
+                    <div class="di-row">
+                        <span>20 000 so'mgacha</span>
+                        <span class="di-price">7 000 so'm</span>
+                    </div>
+                    <div class="di-row">
+                        <span>20 000 - 70 000 so'm</span>
+                        <span class="di-price">5 000 so'm</span>
+                    </div>
+                    <div class="di-row">
+                        <span>70 000 - 100 000 so'm</span>
+                        <span class="di-price">3 000 so'm</span>
+                    </div>
+                    <div class="di-row">
+                        <span>100 000 so'mdan boshlab</span>
+                        <span class="text-green">bepul</span>
+                    </div>
+                </div>
+
+                <div class="di-section">
+                    <div class="di-section-title">
+                        <i class="ph ph-truck"></i> Kuryer orqali
+                    </div>
+                    <div class="di-row">
+                        <span>1 000 000 so'mgacha</span>
+                        <span class="di-price">30 000 so'm</span>
+                    </div>
+                    <div class="di-row">
+                        <span>1 000 000 so'mdan boshlab</span>
+                        <span class="text-green">bepul</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Region Selection Modal -->
+        <div class="modal" id="regionModal">
+            <div class="modal-content region-modal-content">
+                <div class="region-modal-header">
+                    <h3>Yetkazib berish shahrini tanlang</h3>
+                    <button class="close-modal-btn" id="closeRegionBtn"><i class="ph ph-x"></i></button>
+                </div>
+                <div class="region-search">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="regionSearchInput" placeholder="Shaharni qidirish...">
+                </div>
+                <div class="regions-list" id="regionsList">
+                    <div class="region-item active" data-region="Toshkent">Toshkent</div>
+                    <div class="region-item" data-region="Samarqand">Samarqand</div>
+                    <div class="region-item" data-region="Buxoro">Buxoro</div>
+                    <div class="region-item" data-region="Namangan">Namangan</div>
+                    <div class="region-item" data-region="Andijon">Andijon</div>
+                    <div class="region-item" data-region="Farg'ona">Farg'ona</div>
+                    <div class="region-item" data-region="Qashqadaryo">Qashqadaryo</div>
+                    <div class="region-item" data-region="Surxondaryo">Surxondaryo</div>
+                    <div class="region-item" data-region="Navoiy">Navoiy</div>
+                    <div class="region-item" data-region="Jizzax">Jizzax</div>
+                    <div class="region-item" data-region="Sirdaryo">Sirdaryo</div>
+                    <div class="region-item" data-region="Xorazm">Xorazm</div>
+                    <div class="region-item" data-region="Toshkent viloyati">Toshkent viloyati</div>
+                    <div class="region-item" data-region="Nukus">Nukus</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL -->
+        <div class="admin-overlay" id="adminPanel">
+            <div class="admin-sidebar">
+                <div class="admin-sidebar-header">
+                    <div class="admin-logo-badge">PM</div>
+                    <div class="admin-logo-text">
+                        <span>PetMarket</span>
+                        <small>Admin Panel</small>
+                    </div>
+                </div>
+                <ul class="admin-nav">
+                    <li class="active" data-tab="dashboard"><i class="ph ph-squares-four"></i> Dashboard</li>
+                    <li data-tab="products"><i class="ph ph-package"></i> Mahsulotlar</li>
+                    <li data-tab="orders"><i class="ph ph-shopping-bag"></i> Buyurtmalar</li>
+                    <li data-tab="customers"><i class="ph ph-users"></i> Mijozlar</li>
+                    <li data-tab="messages"><i class="ph ph-chat-circle"></i> Xabarlar</li>
+                    <li data-tab="settings"><i class="ph ph-gear"></i> Sozlamalar</li>
+                </ul>
+                <div class="admin-sidebar-footer">
+                    <div class="admin-user-info">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="Admin">
+                        <div>
+                            <span class="user-name">Admin</span>
+                            <span class="user-email">admin@petmarket.uz</span>
+                        </div>
+                    </div>
+                    <button id="adminLogout" class="admin-logout-btn"><i class="ph ph-sign-out"></i></button>
+                </div>
+            </div>
+            <div class="admin-main">
+                <!-- Dashboard Tab -->
+                <div class="admin-view active" id="view-dashboard">
+                    <div class="admin-top-header">
+                        <div class="ath-title">
+                            <h2>Dashboard</h2>
+                            <p>Boshqaruv paneliga xush kelibsiz</p>
+                        </div>
+                        <div class="ath-actions">
+                            <div class="admin-search">
+                                <input type="text" placeholder="Qidiruv...">
+                                <button><i class="ph ph-magnifying-glass"></i></button>
+                            </div>
+                            <button class="ath-exit-btn" id="saytgaQaytish"><i class="ph ph-arrow-square-out"></i>
+                                Saytga qaytish</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-stats">
+                        <div class="stat-card blue">
+                            <div class="stat-icon"><i class="ph ph-shopping-cart"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value">156</span>
+                                <span class="stat-label">Bugungi buyurtmalar</span>
+                            </div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-icon"><i class="ph ph-currency-dollar"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value">12,450,000</span>
+                                <span class="stat-label">Bugungi daromad (so'm)</span>
+                            </div>
+                        </div>
+                        <div class="stat-card cyan">
+                            <div class="stat-icon"><i class="ph ph-users"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value">524</span>
+                                <span class="stat-label">Jami mijozlar</span>
+                            </div>
+                        </div>
+                        <div class="stat-card orange">
+                            <div class="stat-icon"><i class="ph ph-paw-print"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value">87</span>
+                                <span class="stat-label">Mavjud hayvonlar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Haftalik daromad</h3>
+                                <div class="chart-legend">
+                                    <span><i class="dot" style="background:#7000FF"></i> Daromad (ming so'm)</span>
+                                </div>
+                            </div>
+                            <div class="chart-content">
+                                <svg viewBox="0 0 500 200" class="line-chart">
+                                    <path d="M0,180 Q50,140 100,160 T200,80 T300,120 T400,40 T500,60" fill="none"
+                                        stroke="#7000FF" stroke-width="3"></path>
+                                    <circle cx="100" cy="160" r="4" fill="#7000FF"></circle>
+                                    <circle cx="300" cy="120" r="4" fill="#7000FF"></circle>
+                                    <circle cx="500" cy="60" r="4" fill="#7000FF"></circle>
+                                </svg>
+                                <div class="chart-labels">
+                                    <span>Du</span><span>Se</span><span>Chor</span><span>Pay</span><span>Ju</span><span>Sha</span><span>Yak</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Mahsulotlar bo'yicha savdo</h3>
+                            </div>
+                            <div class="chart-content">
+                                <div class="donut-chart-container">
+                                    <svg viewBox="0 0 100 100" class="donut-chart">
+                                        <circle cx="50" cy="50" r="40" fill="transparent" stroke="#7000FF"
+                                            stroke-width="12" stroke-dasharray="60 40" stroke-dashoffset="25"></circle>
+                                        <circle cx="50" cy="50" r="40" fill="transparent" stroke="#FB8C00"
+                                            stroke-width="12" stroke-dasharray="30 70" stroke-dashoffset="85"></circle>
+                                        <circle cx="50" cy="50" r="40" fill="transparent" stroke="#00BFA5"
+                                            stroke-width="12" stroke-dasharray="10 90" stroke-dashoffset="95"></circle>
+                                    </svg>
+                                    <div class="donut-center">
+                                        <span>840</span>
+                                        <small>Jami</small>
+                                    </div>
+                                </div>
+                                <ul class="donut-legend">
+                                    <li><i class="dot" style="background:#7000FF"></i> Mushuklar</li>
+                                    <li><i class="dot" style="background:#FB8C00"></i> Itlar</li>
+                                    <li><i class="dot" style="background:#00BFA5"></i> Oziq-ovqat</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-orders-card">
+                        <div class="roc-header">
+                            <h3>So'nggi buyurtmalar</h3>
+                            <button class="view-all-btn"
+                                onclick="document.querySelector('[data-tab=orders]').click()">Hammasini ko'rish</button>
+                        </div>
+                        <div class="admin-table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Mijoz</th>
+                                        <th>Mahsulot</th>
+                                        <th>Jami</th>
+                                        <th>Holat</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboardRecentOrders"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div class="admin-view" id="view-products">
+                    <div class="admin-top-header">
+                        <div class="ath-title">
+                            <h2>Mahsulotlar</h2>
+                        </div>
+                        <button class="uz-btn-primary" id="addNewProductBtn"
+                            style="width: auto; padding: 0 25px; height: 44px; border-radius: 12px; font-size: 15px;">
+                            <i class="ph ph-plus"></i> Yangi mahsulot
+                        </button>
+                    </div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Rasm</th>
+                                    <th>Nomi</th>
+                                    <th>Narxi</th>
+                                    <th>Kategoriya</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="admin-view" id="view-orders">
+                    <div class="admin-top-header">
+                        <div class="ath-title">
+                            <h2>Buyurtmalar</h2>
+                        </div>
+                    </div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Mijoz</th>
+                                    <th>Sana</th>
+                                    <th>Holat</th>
+                                    <th>Jami</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminOrdersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-view" id="view-customers">
+                    <div class="admin-top-header">
+                        <div class="ath-title">
+                            <h2>Mijozlar</h2>
+                            <p>Tizimda ro'yxatdan o'tgan barcha faol mijozlar</p>
+                        </div>
+                    </div>
+                    <div class="recent-orders-card">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Ism / Tel</th>
+                                    <th>Status</th>
+                                    <th>Jami Xarid</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminCustomersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-view" id="view-messages">
+                    <div class="admin-top-header">
+                        <div class="ath-title">
+                            <h2>Xabarlar va Support</h2>
+                            <p>Mijozlardan kelgan barcha savollar</p>
+                        </div>
+                    </div>
+                    <div class="admin-chat-layout"
+                        style="display: grid; grid-template-columns: 320px 1fr; gap: 20px; height: calc(100vh - 250px);">
+                        <div class="recent-orders-card" style="padding: 0; overflow-y: auto;">
+                            <div style="padding: 15px; border-bottom: 1px solid #eee; font-weight: 700;">Chatlar</div>
+                            <div id="adminChatList"></div>
+                        </div>
+                        <div class="recent-orders-card" style="display: flex; flex-direction: column;">
+                            <div id="adminChatHeader"
+                                style="padding-bottom: 15px; border-bottom: 1px solid #eee; margin-bottom: 15px; font-weight: 700;">
+                                Suhbat: <span id="activeChatUser">Tanlanmagan</span>
+                            </div>
+                            <div id="adminChatMessages"
+                                style="flex: 1; overflow-y: auto; background: #f9f9fb; padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+                                <div style="text-align: center; color: #999; margin-top: 50px;">Suhbatni boshlash uchun
+                                    chapdan mijozni tanlang</div>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="adminReplyInput" placeholder="Javob yozing..."
+                                    style="flex: 1; height: 48px; border-radius: 10px; border: 1px solid #e2e2e6; padding: 0 15px;">
+                                <button id="adminSendReply" class="uz-btn-primary"
+                                    style="width: auto; padding: 0 30px; height: 48px;">Yuborish</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-view" id="view-settings">
+                    <div class="admin-top-header">
+                        <div class="ath-title">
+                            <h2>Sozlamalar</h2>
+                            <p>Tizim va profil sozlamalari</p>
+                        </div>
+                    </div>
+                    <div class="recent-orders-card">
+                        <p>Tez orada yangi sozlamalar qo'shiladi...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Add Product Modal (Moved inside admin overlay) -->
+            <div class="modal" id="addProductModal" style="position: absolute;">
+                <div class="modal-content auth-modal-content" style="width: 550px; padding: 40px; border-radius: 20px;">
+                    <button class="close-modal-btn"><i class="ph ph-x"></i></button>
+                    <div class="auth-header"
+                        style="text-align: left; margin-bottom: 30px; border-bottom: 2px solid #f8f9fa; padding-bottom: 20px;">
+                        <h3 id="productModalTitle" style="font-size: 26px; color: #101828; margin: 0;">Mahsulot qo'shish
+                        </h3>
+                    </div>
+                    <form id="addProductForm" class="auth-form">
+                        <div class="admin-form-group">
+                            <label class="admin-form-label">Mahsulot nomi</label>
+                            <input type="text" id="apName" class="admin-form-input" placeholder="Nomi..." required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label class="admin-form-label">Kategoriya</label>
+                            <select id="apCategory" class="admin-form-select">
+                                <option value="cats">Mushuklar uchun</option>
+                                <option value="dogs">Itlar uchun</option>
+                                <option value="birds">Qushlar uchun</option>
+                                <option value="fish">Baliqlar uchun</option>
+                                <option value="food">Oziq-ovqat</option>
+                                <option value="hygiene">Gigiena</option>
+                                <option value="toys">O'yinchoqlar</option>
+                            </select>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="admin-form-group">
+                                <label class="admin-form-label">Narxi (so'm)</label>
+                                <input type="number" id="apPrice" class="admin-form-input" placeholder="0.00" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label class="admin-form-label">Omborda (dona)</label>
+                                <input type="number" id="apStock" class="admin-form-input" value="50">
+                            </div>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label class="admin-form-label">Rasm URL</label>
+                            <input type="text" id="apImage" class="admin-form-input" placeholder="Emoji yoki link..."
+                                required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label class="admin-form-label">Tavsif</label>
+                            <textarea id="apDesc" class="admin-form-textarea"
+                                placeholder="Batafsil ma'lumot..."></textarea>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label class="admin-form-label">Reyting (1-5)</label>
+                            <input type="number" id="apRating" class="admin-form-input" step="0.1" min="1" max="5"
+                                value="4.5">
+                        </div>
+
+                        <button type="submit" id="productModalSubmitBtn" class="admin-save-btn"
+                            style="width: 100%;">Saqlash</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script src="db.js"></script>
+        <script src="script.js"></script>
+</body>
+
+</html>
